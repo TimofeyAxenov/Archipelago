@@ -86,7 +86,7 @@ barrens_locations = {
 glen_locations = {
     "Seed":                         LocData(LOC_ID_BASE + 30, "Glen"),
     "Wool":                         LocData(LOC_ID_BASE + 31, "Glen"),
-    "Bottle of Dye":                          LocData(LOC_ID_BASE + 32, "Glen"),
+    "Bottle of Dye":                LocData(LOC_ID_BASE + 32, "Glen"),
     "Novelty T-Shirt":              LocData(LOC_ID_BASE + 33, "Glen"),
     "Tube of Water":                LocData(LOC_ID_BASE + 34, "Glen"),
     "Feather":                      LocData(LOC_ID_BASE + 35, "Glen"),
@@ -141,7 +141,7 @@ crafts_locations = {
     "Charged Battery":              LocData(LOC_ID_BASE + 111, "Barrens"),
     "Feather Pen":                  LocData(LOC_ID_BASE + 112, "Glen"),
     "Button (?)":                   LocData(LOC_ID_BASE + 113, "Refuge Upper"),
-    "Magnetized Button":            LocData(LOC_ID_BASE + 114, "Refuge Upper"),
+    "Magnetized (?) Button":            LocData(LOC_ID_BASE + 114, "Refuge Upper"),
     "Taped Button":                 LocData(LOC_ID_BASE + 115, "Refuge Upper"),
     "Niko's Library Card":          LocData(LOC_ID_BASE + 116, "Refuge Lower"),
 #    "Sticky Photo":                 LocData(LOC_ID_BASE + 117, "Refuge Lower"),

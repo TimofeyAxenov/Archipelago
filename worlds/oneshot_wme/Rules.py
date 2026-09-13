@@ -117,5 +117,42 @@ def set_rules(world: OneShotWorld) -> None:
     ## Obtaining
     world.set_rule(world.get_location("Bottle of Dye"), Has("Wool"))
     world.set_rule(world.get_location("Novelty T-Shirt"), Has("Wool"))
-    world.set_rule(world.get_location(""))
 
+    ## Crafting
+    world.set_rule(world.get_location("Feather Pen"), HasAll("Feather", "Bottle of Dye"))
+
+
+    # Refuge Upper
+    ## Obtaining
+    world.set_rule(world.get_location("Dirt"), Has("Seed"))
+
+    ## Crafting
+    world.set_rule(world.get_location("Button (?)"), HasAll("Metal Can", "Scissors"))
+    world.set_rule(world.get_location("Magnetized (?) Button"), HasAll("Button (?)", "Magnets"))
+    world.set_rule(world.get_location("Taped Button"), Has("Magnetized (?) Button"))
+
+    ## Friends
+    world.set_rule(world.get_location("Profile: Mason"), Has("Seed"))
+
+
+    # Refuge Lower
+    ## Obtaining
+    world.set_rule(world.get_location("Photo of Niko (1)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (2)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (3)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (4)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (5)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (6)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (7)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (8)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (9)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Photo of Niko (Blink)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
+    world.set_rule(world.get_location("Die"), HasAll("Niko's Library Card", "Strange Journal"))
+
+    ## Crafting
+    world.set_rule(world.get_location("Niko's Library Card"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card"))
+    world.set_rule(world.get_location("Medicated Water"), HasAll("Tube of Water", "Water Pill"))
+
+    ## Wallpapers
+    world.set_rule(world.get_location("Wallpaper: Cafe"), HasAll("Niko's Library Card", "Strange Journal"))
+    world.set_rule(world,get_location("Wallpaper: Maize"), HasAll("Dirt", "Seed", "Medicated Water"))
