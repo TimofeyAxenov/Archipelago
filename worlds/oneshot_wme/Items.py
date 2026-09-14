@@ -234,6 +234,7 @@ profile_items = {
     "Profile: Kelvin":            ItemData(ITEM_ID_BASE + 1312, ItemClassification.filler),
     "Profile: Kip":               ItemData(ITEM_ID_BASE + 1313, ItemClassification.filler),
     "Profile: George":            ItemData(ITEM_ID_BASE + 1314, ItemClassification.filler),
+    "Profile: Ling":              ItemData(ITEM_ID_BASE + 1315, ItemClassification.filler),
 #    "Profile: Prototype":         ItemData(ITEM_ID_BASE + 1315, ItemClassification.filler),
 #    "Profile: Cedric":            ItemData(ITEM_ID_BASE + 1316, ItemClassification.filler),
 #    "Profile: Rue":               ItemData(ITEM_ID_BASE + 1317, ItemClassification.filler),

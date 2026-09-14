@@ -56,6 +56,8 @@ def set_rules(world: OneShotWorld) -> None:
 
     world.get_entrance("Refuge Upper -> Refuge Lower", player).access_rule = can_use_elevator
 
+    world.set_rule(world.get_entrance("Tower -> Endgame"), Has("Clover App"))
+
     def can_enter_tower(state: CollectionState) -> bool:
         return (
             state.has("Amber", player)
@@ -64,6 +66,8 @@ def set_rules(world: OneShotWorld) -> None:
         )
 
     world.get_entrance("Refuge Lower -> Tower", player).access_rule = can_enter_tower
+
+
 
     # Item logic in Starter House
     ## Obtaining
@@ -155,4 +159,19 @@ def set_rules(world: OneShotWorld) -> None:
 
     ## Wallpapers
     world.set_rule(world.get_location("Wallpaper: Cafe"), HasAll("Niko's Library Card", "Strange Journal"))
-    world.set_rule(world,get_location("Wallpaper: Maize"), HasAll("Dirt", "Seed", "Medicated Water"))
+    world.set_rule(world.get_location("Wallpaper: Maize"), HasAll("Dirt", "Seed", "Medicated Water"))
+    world.set_rule(world.get_location("Wallpaper: Secret RAM Club"), Has("Novelty T-Shirt"))
+
+    ## Friends
+    world.set_rule(world.get_location("Profile: Shepherd"), Has("Novelty T-Shirt"))
+    world.set_rule(world.get_location("Profile: Kip"), Has("Amber"))
+    world.set_rule(world.get_location("Profile: George"), HasAll("Niko's Library Card", "Strange Journal"))
+    world.set_rule(world.get_location("Profile: Ling"), HasAll("Niko's Library Card", "Strange Journal"))
+
+    ## Badges
+    world.set_rule(world.get_location("Badge: Secret"), Has("Novelty T-Shirt"))
+    world.set_rule(world.get_location("Badge: Bookworm"), Has("Niko's Library Card"))
+    world.set_rule(world.get_location("Badge: Pancakes"), HasAll("Niko's Library Card", "Strange Journal"))
+
+    # Additional
+    world.set_rule(world.get_location("Badge: Rebirth"), HasAll("Seed", "Dirt", "Medicated Water"))
