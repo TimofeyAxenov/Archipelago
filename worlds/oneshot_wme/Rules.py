@@ -36,7 +36,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     world.set_rule(world.get_location("Broken Battery"), Has("Crowbar") | Has("Metal Rod"))
     world.set_rule(world.get_location("Sponge"), HasAll("Gas Mask", "Crowbar") | HasAll("Gas Mask", "Metal Rod"))
     world.set_rule(world.get_location("Rubber Gloves"), Has("Gas Mask"))
-    world.set_rule(world.get_location("Amber"), Has("Wet Sponge") | HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol"))
+    world.set_rule(world.get_location("Amber"), HasAll("Wet Sponge", "Charged Battery") | HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
 
     ## Crafting
     if world.options.include_crafts:
@@ -65,7 +65,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
 
     ## Friends
     if world.options.include_friends:
-        world.set_rule(world.get_location("Profile: Silver"), Has("Wet Sponge") | HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol"))
+        world.set_rule(world.get_location("Profile: Silver"), HasAll("Wet Sponge", "Charged Battery") | HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
 
     ## Badges
     if world.options.include_badges:
