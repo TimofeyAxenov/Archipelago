@@ -1,15 +1,6 @@
-from typing import List, Dict, Any
 from dataclasses import dataclass
-from worlds.AutoWorld import PerGameCommonOptions
-from Options import Choice, OptionGroup, Toggle, Range
-
-
-def create_option_groups() -> List[OptionGroup]:
-    option_group_list: List[OptionGroup] = []
-    for name, options in oneshot_option_groups.items():
-        option_group_list.append(OptionGroup(name=name, options=options))
-    return option_group_list
-
+from .Items import (FILLERS)
+from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle, OptionCounter
 
 class StartingZone(Choice):
     """
@@ -24,21 +15,21 @@ class StartingZone(Choice):
     option_refuge = 3
     default = 1
 
-
-class GameGoal(Choice):
-    """
+"""
+    #TODO: Edit this once ready to add in Solstice. I do not believe the original plans for a "Leave" ending make sense as it's no real resolution and there's little extra gameplay to consider.
+    class GameGoal(Choice):
+    
     Determines your game goal.
     Leave: Leave Niko sleeping after reaching the Tower.
     Normal: Reach the top of the Tower and make the final choice.
     Solstice: Complete a Solstice run.
-    """
+    
     display_name = "Goal Ending"
     option_leave = 0
     option_normal = 1
-#    option_solstice = 2
+    option_solstice = 2
     default = 1
-
-
+"""
 class IncludeCrafts(Toggle):
     """Whether or not to include crafted items as checks."""
     display_name = "Include Craftable Items"
@@ -68,51 +59,22 @@ class IncludeBadges(Toggle):
     """Whether or not to include Steam achievement badges as checks."""
     display_name = "Include Badges"
 
-
-class TrapChance(Range):
-    """Chance for any filler item to become a trap. Set to 0 to disable."""
-    display_name = "Trap Chance"
-    range_start = 0
-    range_end = 100
-    default = 0
-
-
-class SpookyPopupTrapWeight(Range):
-    """Weight of Spooky Popup traps. Gives you a scary popup from TWM."""
-    display_name = "Spooky Popup Trap Weight"
-    range_start = 0
-    range_end = 100
-    default = 50
-
-
-class CrashTrapWeight(Range):
-    """Weight of Crash traps. Forcibly closes OneShot.exe."""
-    display_name = "Crash Trap Weight"
-    range_start = 0
-    range_end = 100
-    default = 25
-
-
+class FillerWeights(OptionCounter):
+    """
+    Lets you adjust the weights of filler/trap items in the multiworld.
+    """
+    display_name = "Filler Weights"
+    valid_keys = FILLERS
+    min = 0
+    default = {filler_name: 1 for filler_name in FILLERS}
+    
 @dataclass
 class OneShotOptions(PerGameCommonOptions):
-    StartingZone:           StartingZone
-    GameGoal:               GameGoal
-    IncludeCrafts:          IncludeCrafts
-    IncludeFriends:         IncludeFriends
-    IncludeWallpapers:      IncludeWallpapers
-    IncludeThemes:          IncludeThemes
-    IncludeExternalFiles:   IncludeExternalFiles
-    IncludeBadges:          IncludeBadges
-    TrapChance:             TrapChance
-    SpookyPopupTrapWeight:  SpookyPopupTrapWeight
-    CrashTrapWeight:        CrashTrapWeight
-
-
-oneshot_option_groups: Dict[str, List[Any]] = {
-    "General Options": [StartingZone, GameGoal],
-    "Item Options": [
-        IncludeCrafts, IncludeThemes, IncludeFriends,
-        IncludeWallpapers, IncludeExternalFiles, IncludeBadges,
-    ],
-    "Trap Options": [TrapChance, SpookyPopupTrapWeight, CrashTrapWeight],
-}
+    starting_zone: StartingZone
+    filler_weights: FillerWeights
+    include_crafts: IncludeCrafts
+    include_friends: IncludeFriends
+    include_wallpapers: IncludeWallpapers
+    include_themes: IncludeThemes
+    include_externalfiles: IncludeExternalFiles
+    include_badges: IncludeBadges

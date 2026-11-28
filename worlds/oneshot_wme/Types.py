@@ -8,10 +8,10 @@ from BaseClasses import Location, Item, ItemClassification
 
 # These 2 make it so that the generic Location and Item types are more specific for your game
 class OneShotLocation(Location):
-    game = "OneShotWME"
+    game = "OneShot: World Machine Edition"
 
 class OneShotItem(Item):
-    game = "OneShotWME"
+    game = "OneShot: World Machine Edition"
 
 # I use these next 2 to convert the number you get from the options into a name
 # Mainly used in Items.py for starting chapter

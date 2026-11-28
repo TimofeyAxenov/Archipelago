@@ -1,7 +1,6 @@
 import logging
 from BaseClasses import Item, ItemClassification
 from .Types import ItemData, LocData, OneShotItem
-from .Locations import get_total_locations
 from typing import List, Dict, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,10 +8,15 @@ if TYPE_CHECKING:
 
 ITEM_ID_BASE = 7_770_000
 
-
-def create_itempool(world: "OneShotWorld") -> List[Item]:
-    itempool: List[Item] = []
-    starting_zone = world.options.StartingZone.value
+def create_all_items(world: "OneShotWorld") -> None:
+    itempool = []
+    starting_zone = world.options.starting_zone.value
+    if starting_zone == 1:
+        world.multiworld.push_precollected(world.create_item("Barrens Key"))
+    elif starting_zone == 2:
+        world.multiworld.push_precollected(world.create_item("Glen Key"))
+    elif starting_zone == 3:
+        world.multiworld.push_precollected(world.create_item("Refuge Key"))
 
     # Always include key items
     for name in key_items.keys():
@@ -25,76 +29,57 @@ def create_itempool(world: "OneShotWorld") -> List[Item]:
             continue  # precollected based on StartingZone option
         elif name == "Refuge Key" and starting_zone == 3:
             continue  # precollected based on StartingZone option
-        elif name == "Bottle of Dye" and not world.options.IncludeCrafts:
+        elif name == "Bottle of Dye" and not world.options.include_crafts:
             itempool.append(OneShotItem(name, ItemClassification.useful, item_table[name].ap_code, world.player))
         else:
             itempool.append(create_item(world, name))
 
     # Craft items only if crafts enabled
-    if world.options.IncludeCrafts:
+    if world.options.include_crafts:
         for name in craft_items.keys():
             itempool.append(create_item(world, name))
 
     # Collectibles
-    if world.options.IncludeWallpapers:
+    if world.options.include_wallpapers:
         for name in wallpaper_items.keys():
             itempool.append(create_item(world, name))
 
-    if world.options.IncludeFriends:
+    if world.options.include_friends:
         for name in profile_items.keys():
             itempool.append(create_item(world, name))
 
-    if world.options.IncludeThemes:
+    if world.options.include_themes:
         for name in theme_items.keys():
             itempool.append(create_item(world, name))
 
-    if world.options.IncludeExternalFiles:
+    if world.options.include_externalfiles:
         for name in file_items.keys():
             itempool.append(create_item(world, name))
 
-    # Place victory at the goal location
-    victory = create_item(world, "Victory")
-    goal = world.options.GameGoal.value
-    if goal == 0:
-        world.multiworld.get_location("Leave", world.player).place_locked_item(victory)
-    elif goal == 1:
-        world.multiworld.get_location("Victory?", world.player).place_locked_item(victory)
-#    else:
-#        world.multiworld.get_location("Solstice", world.player).place_locked_item(victory)
+    if world.options.include_badges:
+        for name in badge_items.keys():
+            itempool.append(create_item(world, name))
 
-    # Fill remaining locations with junk
-    remaining = get_total_locations(world) - len(itempool)
-    if remaining > 0:
-        itempool += create_junk_items(world, remaining)
+    number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
+    needed_number_of_filler_items = number_of_unfilled_locations - len(itempool)
+   
+    itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
+    world.multiworld.itempool += itempool
 
-    return itempool
-
+def create_item_with_correct_classification(world: "OneShotWorld", name: str) -> OneShotItem:
+    classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
+    return OneShotItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 def create_item(world: "OneShotWorld", name: str) -> Item:
     data = item_table[name]
     return OneShotItem(name, data.classification, data.ap_code, world.player)
 
-
-def create_junk_items(world: "OneShotWorld", count: int) -> List[Item]:
-    trap_chance = world.options.TrapChance.value
-    junk_pool: List[Item] = []
-
-    trap_list: Dict[str, int] = {}
-    if trap_chance > 0:
-        trap_list["Spooky Popup Trap"] = world.options.SpookyPopupTrapWeight.value
-        trap_list["Crash Trap"]        = world.options.CrashTrapWeight.value
-
-    for i in range(count):
-        if (trap_chance > 0
-                and world.random.randint(1, 100) <= trap_chance
-                and any(v > 0 for v in trap_list.values())):
-            name = world.random.choices(
-                list(trap_list.keys()), weights=list(trap_list.values()), k=1)[0]
-            junk_pool.append(create_item(world, name))
-        else:
-            junk_pool.append(create_item(world, "Pancake"))
-
-    return junk_pool
+def get_random_filler_item_name(world: "OneShotWorld") -> str:
+    fillerweights = world.options.filler_weights
+    fillers = list(filler_items.keys())
+    for x in fillerweights:
+        fillers.extend([x] * fillerweights[x])
+    return fillers[world.random.randint(0,len(fillers)-1)]
 
 
 # ── Key items (always in pool) ────────────────────────────────────────────────
@@ -276,10 +261,7 @@ filler_items = {
     "Crash Trap":        ItemData(ITEM_ID_BASE + 902, ItemClassification.trap),
 }
 
-# ── Victory ───────────────────────────────────────────────────────────────────
-victory_item = {
-    "Victory": ItemData(ITEM_ID_BASE + 999, ItemClassification.progression),
-}
+FILLERS = list(filler_items.keys())
 
 item_table = {
     **key_items,
@@ -290,5 +272,7 @@ item_table = {
     **theme_items,
     **badge_items,
     **filler_items,
-    **victory_item,
 }
+DEFAULT_ITEM_CLASSIFICATIONS = {x: item_table[x].classification for x in item_table}
+
+ITEM_NAME_TO_ID = {x: item_table[x].ap_code for x in item_table}

@@ -1,45 +1,41 @@
-from BaseClasses import Region
-from .Types import OneShotLocation
-from .Locations import location_table, is_valid_location, event_locations
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
+from BaseClasses import Entrance, Region
+
 if TYPE_CHECKING:
-    from . import OneShotWorld
+    from .world import OneShotWorld
+from rule_builder.options import OptionFilter
+from rule_builder.rules import Has, HasAll, Rule
 
+def create_and_connect_regions(world: OneShotWorld) -> None:
+    create_all_regions(world)
+    connect_regions(world)
 
-def create_regions(world: "OneShotWorld"):
-    menu          = create_region(world, "Menu")
-    starter_house = create_region_and_connect(world, "Starter House", "Menu -> Starter House",          menu)
-    barrens       = create_region_and_connect(world, "Barrens",       "Starter House -> Barrens",       starter_house)
-    glen          = create_region_and_connect(world, "Glen",           "Starter House -> Glen",          starter_house)
-    refuge_upper        = create_region_and_connect(world, "Refuge Upper",         "Starter House -> Refuge Upper",        starter_house)
-    refuge_lower        = create_region_and_connect(world, "Refuge Lower",         "Refuge Upper -> Refuge Lower",         refuge_upper)
+#TODO: Add Solstice Regions(or maybe as one region?)
+REGIONS = ["The World Machine",
+            "Starter House",
+            "The Barrens",
+            "The Glen",
+            "The Refuge (Catwalks)",
+            "The Refuge (Surface)",
+            "Tower",
+            "Endgame"]
 
-    tower         = create_region_and_connect(world, "Tower",          "Refuge Lower -> Tower",                refuge_lower)
-    endgame       = create_region_and_connect(world, "Endgame",        "Tower -> Endgame",               tower)
-    solstice = create_region_and_connect(world, "Solstice", "Starter House -> Solstice", starter_house)
+def create_all_regions(world: OneShotWorld) -> None:
 
+    regions = [Region(x, world.player, world.multiworld) for x in REGIONS]
+    world.multiworld.regions += regions
 
-def create_region(world: "OneShotWorld", name: str) -> Region:
-    reg = Region(name, world.player, world.multiworld)
-    goal = world.options.GameGoal.value
-    goal_location = ["Leave", "Victory?", "Solstice"][goal]
-
-    for key, data in location_table.items():
-        if data.region == name:
-            if key in event_locations:
-                if key != goal_location:
-                    continue
-            elif not is_valid_location(world, key):
-                continue
-            location = OneShotLocation(world.player, key, data.ap_code, reg)
-            reg.locations.append(location)
-    world.multiworld.regions.append(reg)
-    return reg
-
-
-def create_region_and_connect(world: "OneShotWorld", name: str,
-                               entrance_name: str, connected_region: Region) -> Region:
-    reg = create_region(world, name)
-    connected_region.connect(reg, entrance_name)
-    return reg
+def connect_regions(world: OneShotWorld) -> None:
+    region_list = {x: world.get_region(x) for x in REGIONS}
+    world.create_entrance(region_list["The World Machine"], region_list["Starter House"])
+    world.create_entrance(region_list["Starter House"], region_list["The Barrens"], HasAll("Lightbulb", "Barrens Key"))
+    world.create_entrance(region_list["Starter House"], region_list["The Glen"], HasAll("Lightbulb", "Glen Key"))
+    world.create_entrance(region_list["Starter House"], region_list["The Refuge (Catwalks)"], HasAll("Lightbulb", "Refuge Key"))
+    world.create_entrance(region_list["The Refuge (Catwalks)"], region_list["The Refuge (Surface)"], Has("Weird Film") & (Has("Taped Button") | HasAll("Magnets", "Scissors", "Metal Can")))
+    world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather"))
+    if world.options.include_externalfiles: world.create_entrance(region_list["Tower"], region_list["Endgame"], Has("Clover App"))
+    else: world.create_entrance(region_list["Tower"], region_list["Endgame"])
+    
