@@ -37,7 +37,9 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     world.set_rule(world.get_location("Broken Battery"), Has("Metal Rod"))
     world.set_rule(world.get_location("Sponge"), HasAll("Gas Mask", "Metal Rod"))
     world.set_rule(world.get_location("Rubber Gloves"), Has("Gas Mask"))
-    world.set_rule(world.get_location("Amber"), HasAll("Wet Sponge", "Charged Battery") | HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
+    world.set_rule(world.get_location("Amber"), HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
+    world.set_rule(world.get_location("Gas Mask"), HasAll("Broken Battery", "Camera", "Screwdriver"))
+    world.set_rule(world.get_location("Strange Journal"), HasAll("Broken Battery", "Camera", "Screwdriver"))
 
     ## Crafting
     if world.options.include_crafts:
@@ -52,6 +54,9 @@ def set_all_location_rules(world: OneShotWorld) -> None:
         world.set_rule(world.get_location("Filled Syringe"), HasAll("Empty Syringe", "Gas Mask"))
         world.set_rule(world.get_location("Bottle of Acid"), HasAll("Filled Syringe", "Bottle of Smoke"))
         world.set_rule(world.get_location("Wet Sponge"), HasAll("Bottle of Acid", "Sponge", "Rubber Gloves"))
+        world.set_rule(world.get_location("Gas Mask"), Has("Charged Battery"))
+        world.set_rule(world.get_location("Strange Journal"), Has("Charged Battery"))
+        world.set_rule(world.get_location("Amber"), HasAll("Wet Sponge", "Charged Battery"))
 
     ## Files
     if world.options.include_externalfiles:
