@@ -51,7 +51,9 @@ class IncludeWallpapers(Toggle):
 
 
 class IncludeExternalFiles(Toggle):
-    """Whether or not to include external TWM files as checks."""
+    """
+    PLEASE DO NOT USE FOR NOW, FILES DO NOT WORK!
+    Whether or not to include external TWM files as checks."""
     display_name = "Include External Files"
 
 
