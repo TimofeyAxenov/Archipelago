@@ -89,10 +89,13 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     ## Obtaining
     world.set_rule(world.get_location("Bottle of Dye"), Has("Wool"))
     world.set_rule(world.get_location("Novelty T-Shirt"), Has("Wool"))
+    world.set_rule(world.get_location("Wallpaper: Calamus and Alula"), Has("Feather Pen"))
+    world.set_rule(world.get_location("Profile: Magpie"), Has("Wool"))
 
     ## Crafting
     if world.options.include_crafts:
         world.set_rule(world.get_location("Feather Pen"), HasAll("Feather", "Bottle of Dye"))
+        world.set_rule(world.get_location("Wallpaper: Calamus and Alula"), HasAll("Feather", "Bottle of Dye"))
 
 
     # Refuge Upper
