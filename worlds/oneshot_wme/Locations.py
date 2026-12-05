@@ -181,6 +181,7 @@ friends_locations = {
     "Profile: Kip":               LocData(LOC_ID_BASE + 411, "The Refuge (Surface)"),
     "Profile: George":            LocData(LOC_ID_BASE + 412, "The Refuge (Surface)"),
     "Profile: Ling":              LocData(LOC_ID_BASE + 413, "The Refuge (Surface)"),
+    "Profile: Lamplighter":       LocData(LOC_ID_BASE + 414, "The Refuge (Surface)"),
 #    "Profile: Prototype":         LocData(LOC_ID_BASE + 413, "Solstice"),
 #    "Profile: Cedric":            LocData(LOC_ID_BASE + 414, "Solstice"),
 #    "Profile: Rue":               LocData(LOC_ID_BASE + 415, "Solstice"),
