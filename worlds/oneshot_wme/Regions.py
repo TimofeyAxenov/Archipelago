@@ -36,7 +36,15 @@ def connect_regions(world: OneShotWorld) -> None:
     world.create_entrance(region_list["Starter House"], region_list["The Refuge (Catwalks)"], HasAll("Lightbulb", "Refuge Key"))
     if world.options.include_crafts: world.create_entrance(region_list["The Refuge (Catwalks)"], region_list["The Refuge (Surface)"], Has("Weird Film") & (Has("Taped Button")))
     else: world.create_entrance(region_list["The Refuge (Catwalks)"], region_list["The Refuge (Surface)"], HasAll("Magnets", "Scissors", "Metal Can"))
-    if world.options.include_externalfiles: world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather", "Clover App"))
-    else: world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather"))
+    if world.options.include_externalfiles:
+        if world.options.include_crafts:
+            world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather Pen", "Clover App"))
+        else:
+            world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather", "Clover App"))
+    else:
+        if world.options.include_crafts:
+            world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather Pen"))
+        else:
+            world.create_entrance(region_list["The Refuge (Surface)"], region_list["Tower"], HasAll("Amber", "Die", "Feather"))
     world.create_entrance(region_list["Tower"], region_list["Endgame"])
     
