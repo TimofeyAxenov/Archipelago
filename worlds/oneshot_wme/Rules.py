@@ -78,11 +78,6 @@ def set_all_location_rules(world: OneShotWorld) -> None:
         world.set_rule(world.get_location("Profile: Silver"), HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
         if world.options.include_crafts:
             world.set_rule(world.get_location("Profile: Silver"), HasAll("Wet Sponge", "Charged Battery", "Rubber Gloves"))
-    ## Badges
-    if world.options.include_badges:
-        world.set_rule(world.get_location("Badge: Shock"), HasAll("Broken Battery", "Camera", "Screwdriver"))
-        if world.options.include_crafts:
-             world.set_rule(world.get_location("Badge: Shock"), Has("Charged Battery"))
 
 
     # Glen
@@ -152,21 +147,21 @@ def set_all_location_rules(world: OneShotWorld) -> None:
         world.set_rule(world.get_location("Profile: Shepherd"), Has("Novelty T-Shirt"))
         world.set_rule(world.get_location("Profile: Kip"), Has("Amber"))
         world.set_rule(world.get_location("Profile: George"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card", "Strange Journal"))
-        world.set_rule(world.get_location("Profile: Ling"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card", "Strange Journal"))
+        world.set_rule(world.get_location("Profile: Ling"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card"))
         if world.options.include_crafts:
             world.set_rule(world.get_location("Profile: George"), HasAll("Niko's Library Card", "Strange Journal"))
-            world.set_rule(world.get_location("Profile: Ling"), HasAll("Niko's Library Card", "Strange Journal"))
+            world.set_rule(world.get_location("Profile: Ling"), HasAll("Niko's Library Card"))
 
     ## Badges
     if world.options.include_badges:
         world.set_rule(world.get_location("Badge: Secret"), Has("Novelty T-Shirt"))
         world.set_rule(world.get_location("Badge: Bookworm"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card"))
-        world.set_rule(world.get_location("Badge: Pancakes"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card", 'Strange Journal'))
+        world.set_rule(world.get_location("Badge: Pancakes"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card"))
         # Additional
         world.set_rule(world.get_location("Badge: Rebirth"), HasAll("Dirt", "Seed", "Tube of Water", "Water Pill"))
         if world.options.include_crafts:
             world.set_rule(world.get_location("Badge: Bookworm"), Has("Niko's Library Card"))
-            world.set_rule(world.get_location("Badge: Pancakes"), HasAll("Niko's Library Card", "Strange Journal"))
+            world.set_rule(world.get_location("Badge: Pancakes"), HasAll("Niko's Library Card"))
         # Additional
             world.set_rule(world.get_location("Badge: Rebirth"), HasAll("Seed", "Dirt", "Medicated Water"))
 
