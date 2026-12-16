@@ -21,6 +21,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     ## Obtaining
     world.set_rule(world.get_location("Basement Key"), HasAll("Dry Branch", "Bottle of Alcohol"))
     world.set_rule(world.get_location("Lightbulb"), Has("Basement Key"))
+    world.set_rule(world.get_location("Behind the Door"), Has("Lightbulb"))
 
     ## Crafting
     if world.options.include_crafts:
@@ -40,6 +41,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     world.set_rule(world.get_location("Amber"), HasAll("Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
     world.set_rule(world.get_location("Gas Mask"), HasAll("Broken Battery", "Camera", "Screwdriver"))
     world.set_rule(world.get_location("Strange Journal"), HasAll("Broken Battery", "Camera", "Screwdriver"))
+    world.set_rule(world.get_location("Glen Coordinates"), HasAll("Amber", "Empty Syringe", "Sponge", "Rubber Gloves", "Dry Branch", "Bottle of Alcohol", "Broken Battery", "Screwdriver", "Camera"))
 
     ## Crafting
     if world.options.include_crafts:
@@ -57,6 +59,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
         world.set_rule(world.get_location("Gas Mask"), Has("Charged Battery"))
         world.set_rule(world.get_location("Strange Journal"), Has("Charged Battery"))
         world.set_rule(world.get_location("Amber"), HasAll("Wet Sponge", "Charged Battery", "Rubber Gloves"))
+        world.set_rule(world.get_location("Glen Coordinates"), HasAll("Amber", "Charged Battery", "Rubber Gloves", "Wet Sponge"))
 
     ## Files
     if world.options.include_externalfiles:
@@ -84,6 +87,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     ## Obtaining
     world.set_rule(world.get_location("Bottle of Dye"), Has("Wool"))
     world.set_rule(world.get_location("Novelty T-Shirt"), Has("Wool"))
+    world.set_rule(world.get_location("Refuge Coordinates"), HasAll("Feather", "Bottle of Dye"))
 
     if world.options.include_friends:
         world.set_rule(world.get_location("Profile: Magpie"), Has("Wool"))
@@ -94,6 +98,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     ## Crafting
     if world.options.include_crafts:
         world.set_rule(world.get_location("Feather Pen"), HasAll("Feather", "Bottle of Dye"))
+        world.set_rule(world.get_location("Refuge Coordinates"), HasAll("Feather Pen"))
         if world.options.include_wallpapers:
             world.set_rule(world.get_location("Wallpaper: Calamus and Alula"), HasAll("Feather Pen"))
 
@@ -126,12 +131,14 @@ def set_all_location_rules(world: OneShotWorld) -> None:
     world.set_rule(world.get_location("Photo of Niko (9)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
     world.set_rule(world.get_location("Photo of Niko (Blink)"), HasAll("Concave Lens", "Convex Lens", "Thin Lens", "Thick Lens"))
     world.set_rule(world.get_location("Die"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card", "Strange Journal"))
+    world.set_rule(world.get_location("Tower Entrance"), HasAll("Die", "Amber", "Feather"))
 
     ## Crafting
     if world.options.include_crafts:
         world.set_rule(world.get_location("Die"), HasAll("Niko's Library Card", "Strange Journal"))
         world.set_rule(world.get_location("Niko's Library Card"), HasAll("Glitter Glue", "Photo of Niko", "Kip's Library Card"))
         world.set_rule(world.get_location("Medicated Water"), HasAll("Tube of Water", "Water Pill"))
+        world.set_rule(world.get_location("Tower Entrance"), HasAll("Die", "Amber", "Feather Pen"))
 
     ## Wallpapers
     if world.options.include_wallpapers:

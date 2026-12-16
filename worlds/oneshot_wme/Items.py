@@ -12,25 +12,23 @@ def create_all_items(world: "OneShotWorld") -> None:
     itempool = []
     starting_zone = world.options.starting_zone.value
     if starting_zone == 1:
-        world.multiworld.push_precollected(world.create_item("Barrens Key"))
+        world.multiworld.push_precollected(world.create_item("Barrens Coordinates"))
     elif starting_zone == 2:
-        world.multiworld.push_precollected(world.create_item("Glen Key"))
+        world.multiworld.push_precollected(world.create_item("Glen Coordinates"))
     elif starting_zone == 3:
-        world.multiworld.push_precollected(world.create_item("Refuge Key"))
+        world.multiworld.push_precollected(world.create_item("Refuge Coordinates"))
 
     # Always include key items
     for name in key_items.keys():
         if name == "Photo of Niko":
             for i in range(0, 9):
                 itempool.append(create_item(world, name))
-        elif name == "Barrens Key" and starting_zone == 1:
+        elif name == "Barrens Coordinates" and starting_zone == 1:
             continue  # precollected based on StartingZone option
-        elif name == "Glen Key" and starting_zone == 2:
+        elif name == "Glen Coordinates" and starting_zone == 2:
             continue  # precollected based on StartingZone option
-        elif name == "Refuge Key" and starting_zone == 3:
+        elif name == "Refuge Coordinates" and starting_zone == 3:
             continue  # precollected based on StartingZone option
-        elif name == "Bottle of Dye" and not world.options.include_crafts:
-            itempool.append(OneShotItem(name, ItemClassification.useful, item_table[name].ap_code, world.player))
         else:
             itempool.append(create_item(world, name))
 
@@ -85,9 +83,9 @@ def get_random_filler_item_name(world: "OneShotWorld") -> str:
 # ── Key items (always in pool) ────────────────────────────────────────────────
 key_items = {
     # Region access keys
-    "Barrens Key":             ItemData(ITEM_ID_BASE + 700, ItemClassification.progression),
-    "Glen Key":                ItemData(ITEM_ID_BASE + 701, ItemClassification.progression),
-    "Refuge Key":              ItemData(ITEM_ID_BASE + 702, ItemClassification.progression),
+    "Barrens Coordinates":             ItemData(ITEM_ID_BASE + 700, ItemClassification.progression),
+    "Glen Coordinates":                ItemData(ITEM_ID_BASE + 701, ItemClassification.progression),
+    "Refuge Coordinates":              ItemData(ITEM_ID_BASE + 702, ItemClassification.progression),
 #    "Solstice Protocol":       ItemData(ITEM_ID_BASE + 704, ItemClassification.progression),
 
     # Starter House

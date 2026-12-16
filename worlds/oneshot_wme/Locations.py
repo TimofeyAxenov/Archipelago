@@ -54,6 +54,7 @@ starter_house_locations = {
     "Bottle of Alcohol":            LocData(LOC_ID_BASE + 2,  "Starter House"),
     "Basement Key":                 LocData(LOC_ID_BASE + 3,  "Starter House"),
     "Lightbulb":                    LocData(LOC_ID_BASE + 4,  "Starter House"),
+    "Behind the Door":              LocData(LOC_ID_BASE + 6, "Starter House"),
 }
 
 # ── Barrens ───────────────────────────────────────────────────────────────────
@@ -68,6 +69,7 @@ barrens_locations = {
     "Sponge":                       LocData(LOC_ID_BASE + 17, "The Barrens"),
     "Empty Syringe":                LocData(LOC_ID_BASE + 18, "The Barrens"),
     "Amber":                        LocData(LOC_ID_BASE + 19, "The Barrens"),
+    "Glen Coordinates":             LocData(LOC_ID_BASE + 20, "The Barrens"),
 }
 
 # ── Glen ──────────────────────────────────────────────────────────────────────
@@ -78,6 +80,7 @@ glen_locations = {
     "Novelty T-Shirt":              LocData(LOC_ID_BASE + 33, "The Glen"),
     "Tube of Water":                LocData(LOC_ID_BASE + 34, "The Glen"),
     "Feather":                      LocData(LOC_ID_BASE + 35, "The Glen"),
+    "Refuge Coordinates":           LocData(LOC_ID_BASE + 36, "The Glen"),
 }
 
 # ── Refuge ────────────────────────────────────────────────────────────────────
@@ -105,6 +108,7 @@ refuge_locations = {
     "Photo of Niko (9)":            LocData(LOC_ID_BASE + 71, "The Refuge (Surface)"),
     "Water Pill":                   LocData(LOC_ID_BASE + 73, "The Refuge (Surface)"),
     "Die":                          LocData(LOC_ID_BASE + 74, "The Refuge (Surface)"),
+    "Tower Entrance":               LocData(LOC_ID_BASE + 75, "The Refuge (Surface)"),
 }
 
 solstice_locations = {
@@ -214,7 +218,7 @@ badges_locations = {
     "Badge: Bookworm":            LocData(LOC_ID_BASE + 606, "The Refuge (Surface)"),
     "Badge: Pancakes":            LocData(LOC_ID_BASE + 607, "The Refuge (Surface)"),
     "Badge: Rebirth":             LocData(LOC_ID_BASE + 608, "Endgame"),
-    "Badge: OneShot":             LocData(LOC_ID_BASE + 609, "Endgame"),
+#    "Badge: OneShot":             LocData(LOC_ID_BASE + 609, "Endgame"),
     "Badge: Color Coordinator":   LocData(LOC_ID_BASE + 610, "Endgame"),
 #    "Badge: Return":              LocData(LOC_ID_BASE + 611, "Solstice"),
 }

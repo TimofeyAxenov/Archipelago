@@ -31,9 +31,9 @@ def create_all_regions(world: OneShotWorld) -> None:
 def connect_regions(world: OneShotWorld) -> None:
     region_list = {x: world.get_region(x) for x in REGIONS}
     world.create_entrance(region_list["The World Machine"], region_list["Starter House"])
-    world.create_entrance(region_list["Starter House"], region_list["The Barrens"], HasAll("Lightbulb", "Barrens Key"))
-    world.create_entrance(region_list["Starter House"], region_list["The Glen"], HasAll("Lightbulb", "Glen Key"))
-    world.create_entrance(region_list["Starter House"], region_list["The Refuge (Catwalks)"], HasAll("Lightbulb", "Refuge Key"))
+    world.create_entrance(region_list["Starter House"], region_list["The Barrens"], HasAll("Lightbulb", "Barrens Coordinates"))
+    world.create_entrance(region_list["Starter House"], region_list["The Glen"], HasAll("Lightbulb", "Glen Coordinates"))
+    world.create_entrance(region_list["Starter House"], region_list["The Refuge (Catwalks)"], HasAll("Lightbulb", "Refuge Coordinates"))
     if world.options.include_crafts: world.create_entrance(region_list["The Refuge (Catwalks)"], region_list["The Refuge (Surface)"], Has("Weird Film") & (Has("Taped Button")))
     else: world.create_entrance(region_list["The Refuge (Catwalks)"], region_list["The Refuge (Surface)"], HasAll("Magnets", "Scissors", "Metal Can"))
     if world.options.include_externalfiles:
