@@ -146,7 +146,7 @@ def set_all_location_rules(world: OneShotWorld) -> None:
         world.set_rule(world.get_location("Wallpaper: Maize"), HasAll("Dirt", "Seed", "Tube of Water", "Water Pill"))
         world.set_rule(world.get_location("Wallpaper: Secret RAM Club"), Has("Novelty T-Shirt"))
         if world.options.include_crafts:
-            world.set_rule(world.get_location("Wallpaper: Cafe"), HasAll("Niko's Library Card", "Strange Journal"))
+            world.set_rule(world.get_location("Wallpaper: Cafe"), HasAll("Niko's Library Card"))
             world.set_rule(world.get_location("Wallpaper: Maize"), HasAll("Dirt", "Seed", "Medicated Water"))
 
     ## Friends
